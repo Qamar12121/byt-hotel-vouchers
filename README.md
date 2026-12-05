@@ -7,7 +7,7 @@ Complete editable source. This is a Netlify port of the original portal, plus a 
 - Create hotel vouchers: multiple passengers, multiple stays, dates, rooms, meals, flights, transport and notes.
 - Print / Save as PDF with QR already included in created vouchers.
 - Upload existing Excel-exported PDFs (maximum 3 MB).
-- 256-bit random voucher links; passengers scan/view without ChatGPT sign-in.
+- Scan with a phone camera and open the QR URL. Uploaded PDFs open directly in the browser’s PDF viewer (or download if the browser does not preview PDFs); built vouchers open their printable voucher page. No admin or ChatGPT sign-in.
 - Update a created voucher or replace an uploaded PDF using the same entry: the same QR displays the latest version.
 - Server-side Netlify Blobs storage; records survive new deploys of the SAME Netlify site. No Supabase account needed.
 - QR generation bundled locally; passenger data is not sent to an external QR service.
@@ -52,11 +52,11 @@ Plain Netlify browser drag-and-drop of HTML/dist does NOT deploy the required se
 2. Upload PDF > Save online > Download QR.
 3. Insert downloaded QR into Excel, replacing any old QR.
 4. Export final PDF. In the portal use Replace PDF on the SAME entry to upload that final PDF.
-5. Test scan on a second phone before sending.
+5. Test on a second phone that is not signed into the portal. Scan the QR with its camera and tap the link shown by the phone. The updated PDF should open directly, without an embedded viewer or login page.
 Every new voucher gets its own link. Creating another entry instead of editing produces another QR.
 
 ## Privacy and operation
-- Anyone possessing a voucher link can view that one voucher, including passport details. Do not post links publicly.
+- Anyone possessing a voucher link can view that one voucher, including any passport details present. Do not post links, PDFs or QR images publicly, and never commit them to GitHub. The scan URLs use 256-bit random IDs and are marked no-index/no-store; these headers do not restrict who can open a shared link.
 - Admin list and writes require ADMIN_PASSWORD on the server. Password is kept in page memory only; refresh/log out requires login again.
 - For a small agency this is a shared administrator password, not a multi-user roles system. Rotate it in Netlify if shared accidentally. No login rate-limit service is included; choose a high-entropy random password.
 - Keep the SAME Netlify site/domain to preserve links. A new site has a separate store. A different domain requires new QR images.
@@ -70,5 +70,5 @@ Every new voucher gets its own link. Creating another entry instead of editing p
 For server storage during development, use `npx netlify dev` linked to your site and configured environment. Opening index.html directly does not run the API.
 Source: app.js, style.css, index.html; backend: netlify/functions/api.mjs and validation.mjs.
 
-## Validation completed for this delivery
-Syntax, build, voucher validation and mocked API/storage tests. Real Netlify deploy, account configuration and mobile scan must be verified after you deploy to your Netlify account.
+## QR scan checks
+After deploying on the **same** Netlify site, open an existing `/v/<id>` QR link in a private mobile browser tab. Replace a test PDF on that same voucher entry and scan again to confirm it opens the replacement. For a built voucher, confirm the printable page opens, not the admin login. Test with made-up data; keep real voucher links private.

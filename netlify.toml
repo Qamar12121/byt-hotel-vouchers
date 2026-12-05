@@ -6,6 +6,11 @@
   NODE_VERSION = "22"
 [functions]
   node_bundler = "esbuild"
+# QR links use the existing /v/ URL; resolve the voucher on the server.
+[[redirects]]
+  from = "/v/*"
+  to = "/.netlify/functions/api/scan/:splat"
+  status = 200
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/api/:splat"
