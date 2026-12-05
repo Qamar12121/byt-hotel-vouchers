@@ -7,3 +7,111 @@ body.hv-mode{background:#e9eeeb;color:#163c31}.hv-mode>div>header,.hv-mode>div>f
 @media print{.hv-header{padding:2mm 0}.hv-logo{width:38mm;height:22mm}.hv-heading h1{font-size:27px;margin:6px 0 7px}.hv-contactbar{padding:2mm 0}.hv-family{padding:3mm 0}.hv-family h2{font-size:20px}.hv-metrics{padding:2.5mm 0}.hv-section{margin-top:2.7mm}.hv-section-title{margin-bottom:1.7mm}.hv-document td{padding:7px}.hv-hotels td{padding:6px 7px}.hv-room{line-height:1.4;margin-top:3px}.hv-room>span{display:inline;margin-left:8px}.hv-text-box{padding:7px 10px;line-height:1.5}.hv-flight-top{padding:6px 10px}.hv-flight-route{padding:8px 11px 9px}.hv-bottom{margin-top:3.5mm;padding:3mm 0 2.5mm;gap:4mm}.hv-bottom-contact p{line-height:1.5}.hv-qr{width:20mm}.hv-qr img{width:20mm;height:20mm}.hv-bottomline{padding:7px 4mm}}
 .hv-passengers td:first-child{white-space:nowrap}
 @media(max-width:650px){.hv-passengers td:first-child{padding-left:3px;padding-right:2px;font-size:7px}}
+
+/* Customer voucher: screen stationery and compact mobile cards. Keep A4 rules independent. */
+@media screen {
+  body.hv-mode{background:radial-gradient(ellipse at top,#f6f3e8 0,transparent 35rem),#e7eee9}
+  .hv-mode main{padding-top:23px}
+  .hv-toolbar{margin-bottom:14px;padding:0 2px}
+  .hv-toolbar-info strong{font-size:14px;color:#173e30}
+  .hv-toolbar-info span{font-size:11px;color:#50685a;overflow-wrap:anywhere}
+  .hv-toolbar button{min-height:42px;white-space:nowrap}
+  .hv-document{--hv-green:#103d30;--hv-ink:#233e34;--hv-line:#dbe6dc;min-height:0;border-radius:18px;box-shadow:0 12px 46px #123c2e15}
+  .hv-topline{height:7px;background:linear-gradient(90deg,#103d30 0 80%,#c5a15e 80% 100%)}
+  .hv-header{padding-top:26px;padding-bottom:22px}
+  .hv-heading>span,.hv-logo-block>span{font-size:9px;color:#675026;letter-spacing:.13em}
+  .hv-heading h1{font-size:clamp(30px,5.4vw,46px);margin:6px 0 11px}
+  .hv-heading>small{font-size:10px;color:#53675c}
+  .hv-ref{background:#fff8e7;color:#644d20;font-size:12px;border-radius:7px}
+  .hv-contactbar{background:#f4f8f4;border:1px solid var(--hv-line);border-radius:8px;padding:10px 12px;font-size:11px;color:#254a3a}
+  .hv-contactbar b{font-size:9px;color:#655126}
+  .hv-contactbar a{text-decoration:underline;text-underline-offset:2px}
+  .hv-family{padding:24px 0 17px}
+  .hv-family h2{font-family:Georgia,'Times New Roman',serif;font-size:30px;letter-spacing:-.02em}
+  .hv-label,.hv-metric>span{font-size:9px;color:#425d50}
+  .hv-package>b{font-size:13px}
+  .hv-metrics{background:#f0f6f0;border-radius:10px;padding-top:13px;padding-bottom:13px}
+  .hv-metric>b{font-size:17px}
+  .hv-metric:last-child>b{font-size:13px}
+  .hv-metric>small{font-size:10px;color:#53675c}
+  .hv-section{margin-top:26px}
+  .hv-section-title{margin-bottom:12px}
+  .hv-section-number{width:27px;height:27px;background:#fbf4e4;color:#674e22;font-size:10px;font-weight:bold}
+  .hv-section-title h2{font-size:16px;font-weight:700;line-height:1.2}
+  .hv-section-title>small{font-size:10px;color:#53675c}
+  .hv-document table{overflow:hidden;border-radius:8px}
+  .hv-document th{font-size:9px;padding:11px 9px}
+  .hv-document td,.hv-document td strong{font-size:12px}
+  .hv-document td b{font-size:11px}
+  .hv-document .hv-muted{color:#53675c}
+  .hv-document .hv-passport{font-size:11px!important}
+  .hv-hotels th{color:#214c3a;background:#e9f2e9}
+  .hv-city{font-size:11px}
+  .hv-stay-index{font-size:8px;color:#53675c}
+  .hv-room{font-size:10px;color:#425d50}
+  .hv-stay-total{padding:11px 13px;border-radius:0 0 8px 8px}
+  .hv-stay-total span,.hv-stay-total b{font-size:10px;color:#604d25}
+  .hv-text-box,.hv-notes .hv-text-box{border-radius:8px;font-size:12px;color:#365144}
+  .hv-flight{border-radius:8px}
+  .hv-flight-top>span,.hv-airport>span{color:#53675c;font-size:10px}
+  .hv-bottom{margin-top:30px}
+  .hv-bottom-contact>b,.hv-bottom-contact p,.hv-bottom-contact>span,.hv-qr-caption p{font-size:11px;color:#395647}
+  .hv-qr-caption>b{font-size:15px}
+  .hv-bottom-ref{color:#6a5124;font-size:10px}
+  .hv-qr{width:96px}
+  .hv-qr img{width:96px;height:96px}
+  .hv-qr>span{font-size:8px;color:#425d50}
+  .hv-bottomline{padding-top:12px;padding-bottom:12px;font-size:8px;background:#103d30}
+}
+@media screen and (max-width:650px) {
+  .hv-mode main{padding-top:14px}
+  .hv-toolbar{align-items:center}
+  .hv-toolbar-info span{font-size:10px}
+  .hv-toolbar button{font-size:11px}
+  .hv-header{gap:10px;padding:18px 0 16px}
+  .hv-logo-block{width:40%;min-width:0}
+  .hv-logo{width:min(100%,140px);height:78px}
+  .hv-logo-block>span,.hv-heading>span{font-size:8px;letter-spacing:.065em}
+  .hv-heading h1{font-size:clamp(24px,6.2vw,36px)}
+  .hv-ref{font-size:10px;max-width:min(140px,38vw)}
+  .hv-heading>small{font-size:9px}
+  .hv-family{gap:12px;padding-top:18px}
+  .hv-family h2{font-size:25px}
+  .hv-package>b{font-size:11px}
+  .hv-metrics{padding:0}
+  .hv-section{margin-top:22px}
+  .hv-section-title h2{font-size:15px}
+  .hv-section-title>small{font-size:9px}
+  .hv-hotels tbody tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;padding:14px;background:#f8fbf7!important;gap:7px 9px}
+  .hv-hotels td:nth-child(2){margin-bottom:7px}
+  .hv-document .hv-hotels td strong{font-size:15px}
+  .hv-document .hv-hotels td b{font-size:11px;white-space:normal}
+  .hv-room>span{margin-left:0}
+  .hv-hotels .hv-room{font-size:11px}
+  .hv-mobile-label{font-size:10px;color:#425d50}
+  .hv-night{margin-top:0}
+  .hv-bottom-contact{flex-basis:55%;overflow-wrap:anywhere}
+  .hv-qr,.hv-qr img{width:86px}
+  .hv-qr img{height:86px}
+  .hv-bottomline{font-size:7px}
+}
+@media screen and (max-width:520px) {
+  .hv-document{padding:0 13px}
+  .hv-topline,.hv-bottomline{margin-left:-13px;margin-right:-13px}
+  .hv-bottomline{padding-left:13px;padding-right:13px}
+  .hv-section-title>small{display:none}
+  .hv-passengers colgroup{display:none}
+  .hv-passengers thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+  .hv-passengers,.hv-passengers tbody{display:block}
+  .hv-passengers tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;padding:12px;margin-bottom:8px;border:1px solid var(--hv-line);border-radius:8px;background:#f7faf6}
+  .hv-document .hv-passengers td{display:block;padding:6px 0;border:0;line-height:1.4}
+  .hv-document .hv-passengers td:first-child{grid-column:1/-1;padding:0 0 4px;font-size:10px;color:#425d50}
+  .hv-passengers td:nth-child(2){grid-column:1/-1}
+  .hv-passengers td:nth-child(2) strong{font-size:15px}
+  .hv-passengers td:nth-child(3){grid-column:1/-1;border-bottom:1px solid var(--hv-line)!important}
+  .hv-passengers td:not(:nth-child(2))::before{content:attr(data-label);display:block;font-size:10px;font-weight:bold;color:#425d50}
+  .hv-passengers td:first-child::before{display:inline;margin-right:.4em}
+  .hv-bottomline span{text-align:right}
+}
+.hv-ref-prefix{font-size:.8em;letter-spacing:.11em;margin-right:.24em}
+@media print{.hv-contactbar a{text-decoration:none}}

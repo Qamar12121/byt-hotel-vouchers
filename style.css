@@ -2,3 +2,52 @@
 @page{size:A4;margin:12mm}@media print{body{background:white;color:black}body>div>header,footer,.noprint{display:none!important}main{padding:0;max-width:none}.voucher{padding:0;border:0;border-radius:0}.voucher .heading{flex-direction:row}.voucherhead{break-inside:avoid}.voucher table{min-width:0;width:100%}.scroll{overflow:visible}.voucher th,.voucher td{font-size:9px;padding:6px;overflow-wrap:anywhere}tr{break-inside:avoid}.voucher h3{break-after:avoid;print-color-adjust:exact}.voucher p{font-size:10px}.voucherhead h2{font-size:17px}}
 
 .portal-logo{width:68px;height:44px;object-fit:contain;background:white;border-radius:5px;padding:3px}
+
+/* Staff workspace: consistent emerald accents and a clear order of actions. */
+:root{--by-forest:#103d32;--by-ink:#16322a;--by-muted:#4b645a;--by-gold:#b48a3b;--by-paper:#fbfcfa;color:var(--by-ink);background:#f1f5f2}
+body:not(.hv-mode) #app{min-height:100vh;display:flex;flex-direction:column}
+body:not(.hv-mode) #app>main{width:100%;flex:1}
+#app>header{background:linear-gradient(110deg,#0b2d25,var(--by-forest));border-bottom:3px solid #c4a15c}
+#app>header .brand small{line-height:1.5}
+#app>footer{color:#52675e}
+.heading,.buttons{min-width:0}
+.workspace-hero{padding:clamp(22px,4vw,45px);color:#fff;border-radius:20px;background:radial-gradient(ellipse at top right,#2b6450 2%,transparent 62%),linear-gradient(120deg,#0a3027,#184b3b);box-shadow:0 14px 30px #143f301c;border:1px solid #356354}
+.workspace-hero .eyebrow{color:#f3d496}
+.workspace-hero .heading{margin:8px 0 0}
+.workspace-hero h1,.login h1{font-family:Georgia,serif;font-size:clamp(32px,5.5vw,54px);line-height:1.05;font-weight:500}
+.workspace-hero p{color:#dcece6;margin:0}
+.workspace-hero #new{color:#17382c;background:#efcf8e}
+.workspace-hero #new:hover{background:#f8dfa8}
+.workspace-hero #upload{border:1px solid #a8c3b8;background:#f6fbf8;color:#193b30}
+.workspace-hero #logout{color:#f1f8f4}
+.workspace-hero #logout:hover{background:#ffffff1a}
+body:not(.hv-mode) .card{border-radius:16px;border-color:#d4e1d9;box-shadow:0 8px 22px #153e300a}
+body:not(.hv-mode) p,body:not(.hv-mode) .tip,body:not(.hv-mode) td small{color:var(--by-muted)}
+body:not(.hv-mode) .workspace-hero p{color:#dcece6}
+.stats .gold{background:linear-gradient(130deg,#fbf5e6,#f1e7cd);border-color:#e8d6ab}
+.stats small{color:#4b6559;font-weight:700}
+.stats strong{font-variant-numeric:tabular-nums}
+body:not(.hv-mode) button,body:not(.hv-mode) .button{min-height:42px;border-radius:9px}
+body:not(.hv-mode) button:focus-visible,body:not(.hv-mode) a:focus-visible{outline:3px solid #cc963d;outline-offset:3px}
+body:not(.hv-mode) .secondary:hover{background:#dceadf;color:#102d23}
+body:not(.hv-mode) .text:hover{color:#fff}
+.type-badge{display:inline-block;padding:5px 9px;border-radius:100px;background:#e6f2eb;color:#144936;font-size:11px;font-weight:700;white-space:nowrap}
+.pdf-type{background:#f8edd3;color:#654a18}
+.tip{border-left:3px solid #bd9955;margin-top:22px;padding:9px 14px;background:#faf6e9;border-radius:0 9px 9px 0}
+.login{border-top:4px solid #bd9955!important;padding:clamp(22px,5vw,38px)}
+.login h1{font-size:clamp(32px,5vw,43px)}
+.login small{color:var(--by-muted)}
+.file-panel{padding:16px;border:1px dashed #9bb8a8;border-radius:12px;background:#f1f8f3;font-size:13px}
+.file-panel span{display:block;color:var(--by-muted);font-weight:400;margin-top:5px}
+.qr-dialog{width:min(94%,480px);border:1px solid #dbe5dc;box-shadow:0 20px 75px #08221b6e;padding:clamp(18px,5vw,30px);max-height:90dvh}
+.qr-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.qr-heading h2{margin:7px 0 0;overflow-wrap:anywhere}
+.qr-heading p{margin:2px 0 12px}
+.qr-preview{background:#f0f6f1;border:1px solid #dbe7dd;border-radius:14px;padding:10px}
+.qr-preview .qr{width:min(62vw,216px);border-radius:6px}
+.qr-dialog [data-copy-status]{display:block;min-height:1.3em;margin-top:7px}
+@media(max-width:700px){
+  .workspace-hero .buttons>*{flex:1 1 auto}
+  body:not(.hv-mode) .scroll table{min-width:620px}
+  body:not(.hv-mode) input,body:not(.hv-mode) select,body:not(.hv-mode) textarea{font-size:16px}
+}
