@@ -6,7 +6,7 @@
   NODE_VERSION = "22"
 [functions]
   node_bundler = "esbuild"
-# QR links use the existing /v/ URL; resolve the voucher on the server.
+# Printed QR URLs keep the same /v/ route.
 [[redirects]]
   from = "/v/*"
   to = "/.netlify/functions/api/scan/:splat"
@@ -19,6 +19,22 @@
   from = "/*"
   to = "/index.html"
   status = 200
+# Cache static files for repeat visits. Dynamic pages and APIs remain private/no-store.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+    X-Content-Type-Options = "nosniff"
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+    X-Content-Type-Options = "nosniff"
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+    X-Content-Type-Options = "nosniff"
 [[headers]]
   for = "/*"
   [headers.values]
